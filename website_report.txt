@@ -1,0 +1,10 @@
+WEBSITE STATUS CHECKER REPORT
+===================================
+Total Websites checked: 4
+Successful Responses 1
+Unsuccessful Checks: 3
+Website: https://yees.com
+Status Code: 200
+Response Time: 1.07 seconds
+Successful: True
+---------------------------------------------
