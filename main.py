@@ -1,6 +1,14 @@
 import requests
 #makes request libraries available in our program 
 import time #will help to measure the response time of websites
+from urllib.parse import urlparse
+
+def validate_url(url):
+    parsed_url = urlparse(url)
+    if parsed_url.scheme in ("http", "https") and parsed_url.hostname:
+        return True
+    else:
+        return False
 
 print("Website Status Checker")
 print("Ready to check websites!!!!")
@@ -40,4 +48,7 @@ url = input("Enter website url: ")
 if not url.startswith(("http://", "https://")):
     url = "https://" + url
 
-check_website(url)        
+if validate_url(url):
+    check_website(url)
+else:
+    print("Invalid URL. Please enter a valid website address.")        
