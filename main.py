@@ -38,17 +38,41 @@ def check_website(url):
         else:
             print("Connection Speed: Slow")
 
+        return 200 <= response.status_code < 300
     except requests.exceptions.RequestException:
         print("Unable to reach the website.")
+        return False
+total_checked = 0
+successful_responses = 0
 
-#Accept user url
-url = input("Enter website url: ")
+while True:
+    print("Website Checker is Running")
+    #Accept user url
+    url = input("Enter website url: ")
 
-#Error Handling
-if not url.startswith(("http://", "https://")):
-    url = "https://" + url
+    # Error Handling
+    if not url.startswith(("http://", "https://")):
+        url = "https://" + url
 
-if validate_url(url):
-    check_website(url)
-else:
-    print("Invalid URL. Please enter a valid website address.")        
+    if validate_url(url):
+        total_checked += 1 
+        result = check_website(url)
+        if result:
+            successful_responses += 1
+    else:
+        print("Invalid URL. Please enter a valid website address.")  
+
+    choice = input("Check another website? (yes/no): ").lower()
+    if choice == "no":
+        break    
+print("Thank you for using website Status Checker.")
+print(f"Total Searches: {total_checked}")
+print(f"Successful Responses: {successful_responses}")
+print(f"Unsuccessful Checks: {total_checked- successful_responses}")
+
+#================================================================
+# REPORTS (FILE HANDLING)
+#===============================================================
+
+
+
