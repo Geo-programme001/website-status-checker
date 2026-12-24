@@ -5,6 +5,16 @@ from urllib.parse import urlparse
 #color 
 from colorama import Fore,Style,init
 init(autoreset=True)
+import argparse
+parse = argparse.ArgumentParser(
+    description = "Chheck whether website is online"
+)
+parse.add_argument(
+    "url",
+    help="Website URL to check"
+)
+args = parse.parse_args()
+print("Target website:" , args.url)
 
 def validate_url(url):
     parsed_url = urlparse(url)
@@ -49,56 +59,60 @@ def check_website(url):
             print(Fore.RED + "Connection Speed: Slow")
 
         return website_data
-    except requests.exceptions.RequestException:
+    except requests.exceptions.RequestException as error:
         print(Fore.RED + "✗ Unable to reach the website.")
-        return None
+        website_data = {
+            "url": url,
+            "status_code":None,
+            "response_time": None,
+            "successful": False,
+            "error": str(error)
+        }
+        return website_data
 total_checked = 0
 successful_responses = 0
 website_results = [] 
 
-while True:
-    print(Style.BRIGHT + "Website Checker is Running")
-    #Accept user url
-    url = input("Enter website url: ")
+url = args.url
+# Error Handling
+if not url.startswith(("http://", "https://")):
+    url = "https://" + url
 
-    # Error Handling
-    if not url.startswith(("http://", "https://")):
-        url = "https://" + url
+if validate_url(url):
+    total_checked += 1 
+    result = check_website(url)
+    website_results.append(result)
 
-    if validate_url(url):
-        total_checked += 1 
-        result = check_website(url)
-        if result is not None:
-            website_results.append(result)
-
-            if result["successful"]:
-                successful_responses += 1
+    if result["successful"]:
+        successful_responses += 1
     else:
-        print(Fore.RED + "Invalid URL. Please enter a valid website address.")  
-
-    choice = input(Style.BRIGHT + "Check another website? (yes/no): ").lower()
-    if choice == "no":
-        break    
+        print(Fore.RED + "Invalid URL. Please enter a valid website address.")      
 print("Thank you for using website Status Checker.")
 print(f"Total Searches: {total_checked}")
 print(f"Successful Responses: {successful_responses}")
 print(f"Unsuccessful Checks: {total_checked- successful_responses}")
 
 #================================================================
-# REPORTS (FILE HANDLING)
+#   REPORTS (FILE HANDLING)
 #===============================================================
 
 with open("website_report.txt", "w") as file:
-    file.write("WEBSITE STATUS CHECKER REPORT\n")
+    file.write("    WEBSITE STATUS CHECKER REPORT\n")
     file.write("===================================\n")
     file.write(f"Total Websites checked: {total_checked}\n")
     file.write(f"Successful Responses {successful_responses}\n")
     file.write(f"Unsuccessful Checks: {total_checked - successful_responses}\n")
     for website in website_results:
-        file.write(f"Website: {website["url"]}\n")
+        file.write(f"Website: {website['url']}\n")
         file.write(f"Status Code: {website['status_code']}\n")
-        file.write(f"Response Time: {website['response_time']:.2f} seconds\n")
+        if website["response_time"] is not None:
+            file.write(f"Response Time: {website['response_time']:.2f} seconds\n")
+        else:
+            file.write("Response Time: Not Available\n")    
         file.write(f"Successful: {website['successful']}\n")
+        if "error" in website:
+            file.write(f"Error: {website['error']}\n")
         file.write("---------------------------------------------\n")
+
 
 
