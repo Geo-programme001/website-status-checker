@@ -12,6 +12,14 @@ BASE_DIR = Path(__file__).resolve().parent
 REPORTS_DIR = BASE_DIR / "reports"
 HISTORY_FILE = BASE_DIR / "scan_history.json"
 
+SECURITY_HEADERS = {
+    "Strict-Transport-Security": "Enforces HTTPS connections",
+    "Content-Security-Policy": "Controls which resources a browser can load",
+    "X-Frame-Options": "Helps protect against clickjacking",
+    "X-Content-Type-Options": "Helps prevent MIME-type sniffing",
+    "Referrer-Policy": "Controls referrer information sent by browsers"
+}
+
 
 parse = argparse.ArgumentParser(
     description = "A command-line tool for checking website availabilty and response performance."
@@ -33,6 +41,34 @@ def validate_url(url):
         return True
     else:
         return False
+
+def analyze_security_headers(headers):
+    header_results = {}
+
+    for header, description in SECURITY_HEADERS.items():
+        if header in headers:
+            header_results[header] = {
+                "present": True,
+                "value": headers[header],
+                "description": description
+            }
+        else:
+            header_results[header] = {
+                "present": False,
+                "value": None,
+                "description": description
+            }
+        return header_results
+
+def display_security_header(header_results):
+    print("\n==============SECURITY HEADERS ANALYSIS=============")
+    for header, details in header_results.items():
+        if details["present"]:
+            print(Fore.GREEN + f"[+] {header}: PRESENT")
+        else:
+            print(Fore.RED + f"[-] {header}: MISING")
+        print(Fore.WHITE + F"   Purpose: {details['description']}")
+    print("=" * 48)   
 
 def display_banner():
     banner_color = Fore.CYAN + Style.BRIGHT
@@ -152,13 +188,16 @@ def check_website(url):
     start_time = time.time()
     try:
         response = requests.get(url, timeout = 10)
+        headers = response.headers
+        header_results = analyze_security_headers(headers)
         end_time = time.time()
         response_time = end_time - start_time
         website_data = {
             "url": url,
             "status_code": response.status_code,
             "response_time": response_time,
-            "successful": 200  <= response.status_code < 300
+            "successful": 200  <= response.status_code < 300,
+            "security_headers": header_results
         }
         print(f"Status Code: {response.status_code}")
         print(f"Response Time: {response_time: 2f} seconds")
@@ -201,6 +240,8 @@ if not url.startswith(("http://", "https://")):
 if validate_url(url):
     total_checked += 1 
     result = check_website(url)
+    if "security_headers" in result:
+        display_security_header(result["security_headers"])
     scan_id = record_scan(scan_data,result)
     website_results.append(result)
     generate_report(result,scan_id)
