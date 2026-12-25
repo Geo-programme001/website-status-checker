@@ -1,0 +1,16 @@
+# Python virtual enviroments
+venv/
+.venv/
+
+#Python Cache
+__pycache__/
+*.pyc
+
+#Local scan history
+scan_history.json
+
+#Generated scan reports
+reports/
+
+#Enviroment variables
+.env
