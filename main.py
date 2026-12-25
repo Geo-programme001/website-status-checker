@@ -8,6 +8,7 @@ init(autoreset=True)
 import argparse
 import json
 from datetime import datetime
+from pathlib import Path
 
 
 parse = argparse.ArgumentParser(
@@ -92,6 +93,7 @@ def display_statistics(data):
     print(Style.RESET_ALL)
 
 def generate_report(result,scan_id):
+    Path("reports").mkdir(exist_ok=True)
     timestamp = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
     filename = f"reports/WR-{scan_id}_{result['url'].replace('https://', '').replace('http://', '').replace('/', '_')}_{timestamp}.txt"
     with open(filename,"w") as file:
