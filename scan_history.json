@@ -1,0 +1,50 @@
+{
+    "total_scans": 7,
+    "successful_scans": 5,
+    "failed_scans": 2,
+    "history": [
+        {
+            "url": "https://pintrest.com",
+            "status_code": 200,
+            "response_time": 1.8430402278900146,
+            "successful": true
+        },
+        {
+            "url": "https://pintrest.com",
+            "status_code": 200,
+            "response_time": 1.6058428287506104,
+            "successful": true
+        },
+        {
+            "url": "https://google.com",
+            "status_code": 200,
+            "response_time": 2.202984571456909,
+            "successful": true
+        },
+        {
+            "url": "https://this-is-not-there-i-think-so.com",
+            "status_code": null,
+            "response_time": null,
+            "successful": false,
+            "error": "HTTPSConnectionPool(host='this-is-not-there-i-think-so.com', port=443): Max retries exceeded with url: / (Caused by NameResolutionError(\"HTTPSConnection(host='this-is-not-there-i-think-so.com', port=443): Failed to resolve 'this-is-not-there-i-think-so.com' ([Errno 11001] getaddrinfo failed)\"))"
+        },
+        {
+            "url": "https://example.com",
+            "status_code": 200,
+            "response_time": 0.4142608642578125,
+            "successful": true
+        },
+        {
+            "url": "https://pintrest.com",
+            "status_code": 200,
+            "response_time": 1.6324412822723389,
+            "successful": true
+        },
+        {
+            "url": "https://ajepapparels.com",
+            "status_code": 404,
+            "response_time": 1.1071548461914062,
+            "successful": false
+        }
+    ]
+}
