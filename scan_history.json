@@ -1,6 +1,6 @@
 {
-    "total_scans": 14,
-    "successful_scans": 8,
+    "total_scans": 15,
+    "successful_scans": 9,
     "failed_scans": 6,
     "history": [
         {
@@ -97,6 +97,14 @@
             "successful": false,
             "scan_id": 14,
             "timestamp": "2026-12-25 21:41:45"
+        },
+        {
+            "url": "https://google.com",
+            "status_code": 200,
+            "response_time": 2.207566499710083,
+            "successful": true,
+            "scan_id": 15,
+            "timestamp": "2026-12-25 22:19:42"
         }
     ]
 }
