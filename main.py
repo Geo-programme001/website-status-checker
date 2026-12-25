@@ -8,6 +8,10 @@ from urllib.parse import urlparse
 from datetime import datetime
 from pathlib import Path
 
+BASE_DIR = Path(__file__).resolve().parent
+REPORTS_DIR = BASE_DIR / "reports"
+HISTORY_FILE = BASE_DIR / "scan_history.json"
+
 
 parse = argparse.ArgumentParser(
     description = "A command-line tool for checking website availabilty and response performance."
@@ -47,7 +51,7 @@ def display_banner():
     print(Style.RESET_ALL)
 def load_history():
     try:
-        with open("scan_history.json", "r") as file:
+        with open(HISTORY_FILE, "r") as file:
             return json.load(file)
     except FileNotFoundError:
         return{
@@ -59,7 +63,7 @@ def load_history():
         }   
 
 def save_history(data):
-    with open("scan_history.json", "w") as file:
+    with open(HISTORY_FILE, "w") as file:
         json.dump(data,file,indent = 4)
 
 def record_scan(data, result):
@@ -92,9 +96,9 @@ def display_statistics(data):
     print(Style.RESET_ALL)
 
 def generate_report(result,scan_id):
-    Path("reports").mkdir(exist_ok=True)
+    REPORTS_DIR.mkdir(parents=True,exist_ok=True)
     timestamp = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
-    filename = f"reports/WR-{scan_id}_{result['url'].replace('https://', '').replace('http://', '').replace('/', '_')}_{timestamp}.txt"
+    filename = REPORTS_DIR / f"WR-{scan_id}_{result['url'].replace('https://', '').replace('http://', '').replace('/', '_')}_{timestamp}.txt"
     with open(filename,"w") as file:
         file.write("==========================================\n")
         file.write("             WEBRECON SCAN REPORT\n")
