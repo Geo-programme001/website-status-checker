@@ -1,7 +1,7 @@
 {
-    "total_scans": 7,
-    "successful_scans": 5,
-    "failed_scans": 2,
+    "total_scans": 14,
+    "successful_scans": 8,
+    "failed_scans": 6,
     "history": [
         {
             "url": "https://pintrest.com",
@@ -45,6 +45,58 @@
             "status_code": 404,
             "response_time": 1.1071548461914062,
             "successful": false
+        },
+        {
+            "url": "https://ajepapparels.com",
+            "status_code": 404,
+            "response_time": 2.071537494659424,
+            "successful": false
+        },
+        {
+            "url": "https://spotify.com",
+            "status_code": 200,
+            "response_time": 3.1765010356903076,
+            "successful": true
+        },
+        {
+            "url": "https://spotify.com",
+            "status_code": 200,
+            "response_time": 3.246652126312256,
+            "successful": true,
+            "scan_id": 10,
+            "timestamp": "2026-12-25 21:07:17"
+        },
+        {
+            "url": "https://spotify.com",
+            "status_code": 200,
+            "response_time": 3.4032766819000244,
+            "successful": true,
+            "scan_id": 11,
+            "timestamp": "2026-12-25 21:13:53"
+        },
+        {
+            "url": "https://httpbin.org/status/400",
+            "status_code": 400,
+            "response_time": 1.1869544982910156,
+            "successful": false,
+            "scan_id": 12,
+            "timestamp": "2026-12-25 21:38:40"
+        },
+        {
+            "url": "https://httpbin.org/status/400",
+            "status_code": 400,
+            "response_time": 1.2618625164031982,
+            "successful": false,
+            "scan_id": 13,
+            "timestamp": "2026-12-25 21:39:04"
+        },
+        {
+            "url": "https://httpbin.org/status/501",
+            "status_code": 501,
+            "response_time": 1.2286651134490967,
+            "successful": false,
+            "scan_id": 14,
+            "timestamp": "2026-12-25 21:41:45"
         }
     ]
 }

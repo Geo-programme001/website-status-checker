@@ -65,6 +65,8 @@ def save_history(data):
 def record_scan(data, result):
     data["total_scans"] += 1
     scan_id = data["total_scans"]
+    result["scan_id"] = scan_id
+    result["timestamp"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     if result["successful"]:
         data["successful_scans"] += 1
     else:
@@ -80,6 +82,11 @@ def display_statistics(data):
     print(f"Total scans: {data['total_scans']}")
     print(f"Successful scans: {data['successful_scans']}")
     print(f"Failed scans: {data['failed_scans']}")
+    if data["total_scans"] > 0:
+        success_rate = (data["successful_scans"] / data["total_scans"]) * 100
+    else:
+        success_rate = 0
+    print(f"Success Rate: {success_rate:.1f}%")
 
     print("=" * 38)
     print(Style.RESET_ALL)
@@ -92,14 +99,31 @@ def generate_report(result,scan_id):
         file.write("             WEBRECON SCAN REPORT\n")
         file.write("===========================================\n")
         file.write(f"Scan ID: WR-{scan_id}\n")
-        file.write(f"Date and Time: {datetime.now()}\n")
+        timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        file.write(f"Date and Time: {timestamp}\n")
         file.write(f"Target URL: {result['url']}\n")
         file.write("-----------------------------------------------------\n")
         file.write("RECONNAISSANCE RESULTS\n")
         file.write("------------------------------------------------------\n")
 
         file.write(f"HTTP Status Code: {result['status_code']}\n")
-        file.write(f"Website online: {result['successful']}\n")
+        if result["status_code"] is not None:
+            if 200 <= result["status_code"] < 300:
+                classification = "SUCCESS"
+            elif 300 <= result["status_code"] < 400:
+                classification = "REDIRECTION"
+            elif 400 <= result["status_code"] < 500:
+                classification = "CLIENT ERROR"
+            else:
+                classification = "SERVER ERROR"
+        else:
+            classification = "NO RESPONSE"
+        file.write(f"Response Classification: {classification}\n")
+        
+        if result["status_code"] is not None:
+            file.write("Website Reachability: REACHABLE\n")
+        else:
+            file.write("Website Reachability: UNREACHABLE\n")
 
         if result["response_time"] is not None:
             file.write(f"Response Time: {result['response_time']:.2f} seconds\n")
