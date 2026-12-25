@@ -1,12 +1,10 @@
 import requests
-#makes request libraries available in our program 
-import time #will help to measure the response time of websites
-from urllib.parse import urlparse
-#color 
-from colorama import Fore,Style,init
-init(autoreset=True)
+import time 
 import argparse
 import json
+from colorama import Fore,Style,init
+init(autoreset=True)
+from urllib.parse import urlparse
 from datetime import datetime
 from pathlib import Path
 
@@ -34,18 +32,19 @@ def validate_url(url):
 
 def display_banner():
     banner_color = Fore.CYAN + Style.BRIGHT
-    print(banner_color + "=" * 55)
-    print(banner_color + "  __        _______ ____  ____  _____ ____   ____  _   _")
-    print(banner_color + "  \\ \\      / / ____| __ )|  _ \\| ____|  _ \\ / ___|| \\ | |")
-    print(banner_color + "   \\ \\ /\\ / /|  _| |  _ \\| |_) |  _| | |_) | |    |  \\| |")
-    print(banner_color + "    \\ V  V / | |___| |_) |  _ <| |___|  __/| |___ | |\\  |")
-    print(banner_color + "     \\_/\\_/  |_____|____/|_| \\_\\_____|_|    \\____||_| \\_|")
-    print(banner_color + "=" * 55)
-    print("       WEB RECONNAISSANCE & CONNECTIVITY TOOL")
-    print("                     VERSION 1.0.0")
-    print("=" * 55)
-    print(Style.RESET_ALL)
 
+    print(banner_color + "=" * 54)
+    print(banner_color + " __        _______ ____  ____  _____ ____ ___  _   _")
+    print(banner_color + " \\ \\      / / ____| __ )|  _ \\| ____/ ___/ _ \\| \\ | |")
+    print(banner_color + "  \\ \\ /\\ / /|  _| |  _ \\| |_) |  _|| |  | | | |  \\| |")
+    print(banner_color + "   \\ V  V / | |___| |_) |  _ <| |__| |__| |_| | |\\  |")
+    print(banner_color + "    \\_/\\_/  |_____|____/|_| \\_\\_____\\____\\___/|_| \\_|")
+    print(banner_color + "=" * 54)
+
+    print(banner_color + "        WEB RECONNAISSANCE & CONNECTIVITY TOOL")
+    print(banner_color + "                    VERSION 1.0.0")
+    print(banner_color + "=" * 54)
+    print(Style.RESET_ALL)
 def load_history():
     try:
         with open("scan_history.json", "r") as file:
