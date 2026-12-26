@@ -48,7 +48,7 @@ cd webrecon
 python -m venv venv
 ```
 
-**Linux (Parrot OS):**
+**Linux:**
 
 ```bash
 python3 -m venv venv
@@ -62,7 +62,7 @@ python3 -m venv venv
 source venv/Scripts/activate
 ```
 
-**Linux (Parrot OS):**
+**Linux:**
 
 ```bash
 source venv/bin/activate
@@ -121,4 +121,4 @@ GitHub: https://github.com/Geo-programme001
 
 ## Version
 
-**WEBRECON 1.0.0**
+**WEBRECON 1.0.1**

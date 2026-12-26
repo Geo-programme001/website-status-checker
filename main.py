@@ -31,7 +31,7 @@ parse.add_argument(
 parse.add_argument(
     "--version",
     action ="version",
-    version = "Website Status Checker 1.0.0"
+    version = "Webrecon 1.0.1"
 )
 parse.add_argument(
     "--header",
