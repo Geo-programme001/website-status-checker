@@ -44,6 +44,13 @@ parse.add_argument(
     action = "store_true",
     help = "Save the scan report "
 )
+parse.add_argument(
+    "-t",
+    "--timeout",
+    type = int,
+    default= 10,
+    help = "Set the request timeout in seconds(default: 10)"
+)
 
 args = parse.parse_args()
 
@@ -214,7 +221,7 @@ scan_data = load_history()
 def check_website(url):
     start_time = time.time()
     try:
-        response = requests.get(url, timeout = 10)
+        response = requests.get(url, timeout = args.timeout)
         headers = response.headers
         header_results = analyze_security_headers(headers)
         end_time = time.time()
