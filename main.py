@@ -33,6 +33,18 @@ parse.add_argument(
     action ="version",
     version = "Website Status Checker 1.0.0"
 )
+parse.add_argument(
+    "--header",
+    action = "store_true",
+    help = "Display HTTP response headers"
+)
+parse.add_argument(
+    "-o",
+    "--output",
+    action = "store_true",
+    help = "Save the scan report "
+)
+
 args = parse.parse_args()
 
 def validate_url(url):
@@ -195,7 +207,8 @@ def generate_report(result,scan_id):
     print(f"Generating report for scan {scan_id}...")   
     print(Fore.GREEN + f"[+] Report Saved: {filename}")
 
-display_banner()
+if not args.header:
+    display_banner()
 scan_data = load_history() 
 
 def check_website(url):
@@ -207,12 +220,19 @@ def check_website(url):
         end_time = time.time()
         response_time = end_time - start_time
         website_data = {
-            "url": url,
-            "status_code": response.status_code,
-            "response_time": response_time,
-            "successful": 200  <= response.status_code < 300,
-            "security_headers": header_results
-        }
+                    "url": url,
+                    "status_code": response.status_code,
+                    "response_time": response_time,
+                    "successful": 200  <= response.status_code < 300,
+                    "security_headers": header_results
+                }
+        if args.header:
+            print("\n================== HTTP RESPONSE HEADERS ==============")
+            for header, value in headers.items():
+                print(f"{header}: {value}")
+            print("=" * 45)
+        if args.header:
+            return website_data
         print(f"Status Code: {response.status_code}")
         print(f"Response Time: {response_time: 2f} seconds")
 
@@ -252,19 +272,24 @@ if not url.startswith(("http://", "https://")):
     url = "https://" + url
 
 if validate_url(url):
-    total_checked += 1 
-    result = check_website(url)
-    if "security_headers" in result:
-        display_security_header(result["security_headers"])
-    scan_id = record_scan(scan_data,result)
-    website_results.append(result)
-    generate_report(result,scan_id)
+    if args.header:
+        check_website(url)
+    else:
+        total_checked += 1 
+        result = check_website(url)
+        if "security_headers" in result:
+            display_security_header(result["security_headers"])
+        scan_id = record_scan(scan_data,result)
+        website_results.append(result)
+        if args.output:
+            generate_report(result,scan_id)
 
-    if result["successful"]:
-        successful_responses += 1
+        if result["successful"]:
+            successful_responses += 1
 else:
     print(Fore.RED + "Invalid URL. Please enter a valid website address.")   
 
 
 print("Thank you for using WEBRECON.")
-display_statistics(scan_data)
+if not args.header:
+    display_statistics(scan_data)
