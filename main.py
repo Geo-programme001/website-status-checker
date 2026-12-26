@@ -20,12 +20,12 @@ SECURITY_HEADERS = {
     "Referrer-Policy": "Controls referrer information sent by browsers"
 }
 
-
 parse = argparse.ArgumentParser(
     description = "A command-line tool for checking website availabilty and response performance."
 )
 parse.add_argument(
     "url",
+    nargs="?",
     help="Website URL to check"
 )
 parse.add_argument(
@@ -50,6 +50,17 @@ parse.add_argument(
     type = int,
     default= 10,
     help = "Set the request timeout in seconds(default: 10)"
+)
+parse.add_argument(
+    "--history",
+    action = "store_true",
+    help = "Display previous scan history and statistics"
+)
+parse.add_argument(
+    "--limit",
+    type = int,
+    default =10,
+    help = "Limit the number of recent scans displayed in history (default: 10)"
 )
 
 args = parse.parse_args()
@@ -150,6 +161,36 @@ def display_statistics(data):
     print("=" * 38)
     print(Style.RESET_ALL)
 
+def display_history(data, limit):
+    display_statistics(data)
+
+    print("\n==================== RECENT SCANS ====================")
+
+    if not data["history"]:
+        print("No scan history available.")
+        return
+
+    recent_scans = data["history"][-limit:]
+
+    for scan in reversed(recent_scans):
+
+        scan_id = scan.get("scan_id", "Unknown")
+        timestamp = scan.get("timestamp", "Unknown")
+
+        print(f"\nScan ID: WR-{scan_id}")
+        print(f"URL: {scan['url']}")
+        print(f"Date: {timestamp}")
+
+        status = "SUCCESS" if scan["successful"] else "FAILED"
+        print(f"Status: {status}")
+
+    print("=" * 55)
+
+def validate_limit(limit):
+    if limit <= 0:
+        return False
+    return True
+   
 def generate_report(result,scan_id):
     REPORTS_DIR.mkdir(parents=True,exist_ok=True)
     timestamp = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
@@ -214,9 +255,17 @@ def generate_report(result,scan_id):
     print(f"Generating report for scan {scan_id}...")   
     print(Fore.GREEN + f"[+] Report Saved: {filename}")
 
+
+scan_data = load_history()
+if args.history:
+    if not validate_limit(args.limit):
+        print(Fore.RED + "Invalid limit. Please enter a positive number.")
+        exit()
+    display_banner()
+    display_history(scan_data, args.limit)
+    exit()
 if not args.header:
     display_banner()
-scan_data = load_history() 
 
 def check_website(url):
     start_time = time.time()
